@@ -1,6 +1,9 @@
 # ADR 0004: Public access through a Cloudflare Tunnel
 
-- **Status:** accepted
+- **Status:** accepted. **Context changed 2026-12-03:** ports 80/443 no longer belong to UrConnections
+  but to the server's own edge (repo `aelshafey-server`), so a site behind the edge is now possible.
+  The tunnel stays; moving behind the edge would be a new ADR (2 proxy hops instead of
+  `CF-Connecting-IP`, own certificates via the edge, Cloudflare out of the request path).
 - **Date:** 2026-11-08
 - **Supersedes:** the public entry point in ADR 0002 (own reverse proxy with Let's Encrypt on 80/443)
 
