@@ -3,8 +3,9 @@
 How FreuTransfer runs in production and how to operate it. Decisions behind it: ADR 0002 (OVH VPS,
 Docker Compose), ADR 0004 (Cloudflare Tunnel), ADR 0006 (releases and backups).
 
-**Address:** https://freutransfer.aelshafey.com · **Server:** the OVH VPS shared with UrConnections,
-folder `~/apps/freutransfer`, Compose project `freutransfer-prod`.
+**Address:** https://freutransfer.aelshafey.com · **Server:** the owner's OVH VPS, shared with other
+projects (all of them, with the names and ports each has taken: `docs/PROJECTS.md` in the server's
+repo `aelshafey-server`), folder `~/apps/freutransfer`, Compose project `freutransfer-prod`.
 
 ```
 Cloudflare ──tunnel──▶ web (nginx) ─┬─ /v1/*, /health ─▶ api ──▶ db (Postgres)
@@ -23,7 +24,9 @@ Cloudflare ──tunnel──▶ web (nginx) ─┬─ /v1/*, /health ─▶ api
 | `backup` | `postgres:18.6` | always; a database dump now and every 24 hours, kept 14 days in the `backups` volume |
 | `offsite` | `rclone/rclone` | always on the server (profile `offsite`); copies the dumps to Cloudflare R2 every 6 hours, kept 30 days |
 
-Nothing publishes a port on the server. UrConnections (its Caddy owns 80/443) is never touched.
+Nothing publishes a port on the server. Ports 80/443 belong to the server's edge (a Caddy in
+`~/apps/edge`, repo `aelshafey-server`, since 2026-12-03), which FreuTransfer doesn't go through: the
+tunnel dials out to Cloudflare. Other projects' containers, volumes and images are never touched.
 
 ## Run it locally
 
@@ -117,8 +120,8 @@ dc ps -a                                       # migrate and seed: Exited (0); t
 dc exec web wget -qO- http://127.0.0.1:8080/health
 curl -s https://freutransfer.aelshafey.com/health
 ```
-Then check the page in all four languages, and that UrConnections is still healthy
-(`docker ps --filter name=urconnections`).
+Then check the page in all four languages, and that the other projects are still healthy
+(`docker ps`: every container `Up`; the list is in the server repo's `docs/PROJECTS.md`).
 
 ### 6. Owner: switch on automatic deploys (about 10 minutes)
 1. **A key only for deploys**, on your PC (PowerShell; no passphrase, because GitHub uses it unattended):
@@ -285,7 +288,8 @@ dc up -d --wait
 ## Logs and hardening (every service, `compose.prod.yml`)
 - **Logs:** at most 3 files of 10 MB per service, the oldest overwritten. The privacy page states
   this limit, and `deploy/compose.test.ts` keeps the two equal. It no longer depends on the
-  server's `/etc/docker/daemon.json` (UrConnections' runbook), which stays as it is.
+  server's `/etc/docker/daemon.json` (the server's runbook: `aelshafey-server`, `docs/SERVER_SETUP.md`
+§7), which stays as it is.
 - **Hardening:** every service runs with `no-new-privileges` and without Linux capabilities. Only
   `db` adds back the five its start script needs (CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID) to
   hand the data folder to the postgres user. Checked on a fresh and an existing database, a backup,
