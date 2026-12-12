@@ -553,3 +553,12 @@ Legend: ✅ done · 🟡 in progress · ⏭️ next · ⬜ not started
   fast-forward of `main` to `dev`, because the server's current script still accepts only `dev`
   commits. All merged branches deleted (21, plus the obsolete `step-7/review-fixes`, whose
   commits were all in `dev` already).
+- **2026-12-12:** price re-check on `step-8/recheck-2026-12` (every price was due: checks of 5–13
+  Nov, 30-day limit). Read with Claude in Chrome in the owner's browser (calculators need a real
+  browser) and confirmed from the sources' own text (Yuh page, Revolut and PostFinance PDFs).
+  Unchanged: Wise both ways (fees to the cent at 100/1,000/5,000), Yuh 0.95%, Revolut CHF 1,250 +
+  1% (also in its version from 19 Dec 2026). New PostFinance reading (EUR sell 0.9426, buy 0.9202,
+  11.12.2026 14:45), fees free per its price list from 1 July 2026; ECB rates of 11 Dec added to
+  `mid-rates.json` so the tests measure it against its own day. Open: Western Union (the calculator
+  offered only card/Google Pay, not WU Pay) and Wise's volume discount above 20,000 CHF a month
+  (not modelled).

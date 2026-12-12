@@ -155,5 +155,120 @@
     "sourceUrl": "https://www.westernunion.com/ch/en/web/send-money/start?ReceiveCountry=IT&ISOCurrency=EUR&SendAmount=100.00&FundsOut=BA&FundsIn=WUPay",
     "checkedAt": "2026-11-13T08:25:00Z",
     "note": "Owner screenshots of Western Union's own calculator, 2026-11-13 09:25, paid by bank transfer (WU Pay), delivered to a bank account, to Italy and Spain (same rate): 100 CHF → 105.40, 1,000 → 1,054.01, 4,700 → 4,953.87 EUR, fee 0.00 CHF, \"Send up to 4,700.00 CHF\". The shown rate 1.0540 is rounded; 1.054014 gives all three to the cent."
+  },
+  {
+    "providerId": "wise",
+    "corridorId": "CHF-EUR",
+    "status": "verified",
+    "sourceKind": "rule_based",
+    "feeMode": "on_top",
+    "fixedFee": "1.21",
+    "percentFee": "0.0023",
+    "fxMarkup": "0",
+    "sourceUrl": "https://wise.com/ch/wishes/",
+    "checkedAt": "2026-12-12T09:45:00Z",
+    "note": "Re-check 2026-12-12 10:43–10:46, Wise calculator (wise.com/ch/send-money, paid by bank transfer) read with Claude in Chrome in the owner's browser: 100 CHF → fee 1.44, 1,000 → 3.50, 5,000 → 12.68 CHF; the stored model gives all three to the cent. wise.com/ch/wishes: “1,21 CHF + 0,23 % des umzutauschenden Betrags”, up to 20,000 CHF per month; above that a volume discount (30,000 CHF: fee 70.07 − 9.94 = 60.13 CHF, “from 0.23% to 0.20%”), not modelled. Mid-market rate."
+  },
+  {
+    "providerId": "wise",
+    "corridorId": "EUR-CHF",
+    "status": "verified",
+    "sourceKind": "rule_based",
+    "feeMode": "on_top",
+    "fixedFee": "1.69",
+    "percentFee": "0.004301",
+    "fxMarkup": "0",
+    "sourceUrl": "https://wise.com/ch/send-money/",
+    "checkedAt": "2026-12-12T09:46:00Z",
+    "note": "Re-check 2026-12-12 10:43–10:46, Wise calculator (paid by bank transfer) read with Claude in Chrome in the owner's browser: 100 EUR → fee 2.11, 1,000 → 5.97, 5,000 → 23.10 EUR (unchanged since 2026-11-13); 1.69 EUR + 0.4301% on top gives all three to the cent. wise.com/ch/wishes: “1.69 EUR + 0.43%” up to 21,496.20 EUR per month, a discount above (not modelled). Mid-market rate."
+  },
+  {
+    "providerId": "postfinance",
+    "corridorId": "CHF-EUR",
+    "status": "verified",
+    "sourceKind": "manual",
+    "feeMode": "deducted",
+    "fixedFee": "0",
+    "percentFee": "0",
+    "providerRate": "1.0608953957",
+    "rateCapturedAt": "2026-12-12T09:43:00Z",
+    "sourceUrl": "https://www.postfinance.ch/en/support/services/tools-calculator/currency-converter.html",
+    "checkedAt": "2026-12-12T09:43:00Z",
+    "note": "Read 2026-12-12 10:43 with Claude in Chrome in the owner's browser, rate for electronic payments (limit up to 50,000 CHF), latest update 11.12.2026 14:45 (currency overview): EUR sell 0.9426, buy 0.9202 CHF per EUR; the converter shows “CHF 1 = EUR 1.060895 / EUR 1 = CHF 0.9426”. Stored as 1 / 0.9426 = 1.0608953957. Fees: price list “Services and prices for private customers”, from 1 July 2026: transfer to a SEPA bank account via e-finance/app free of charge, at the rate for electronic payments."
+  },
+  {
+    "providerId": "postfinance",
+    "corridorId": "EUR-CHF",
+    "status": "verified",
+    "sourceKind": "manual",
+    "feeMode": "deducted",
+    "fixedFee": "0",
+    "percentFee": "0",
+    "providerRate": "0.9202",
+    "rateCapturedAt": "2026-12-12T09:43:00Z",
+    "sourceUrl": "https://www.postfinance.ch/en/private/paying-saving/convert-currency-foreign-exchange/currency-overview.html",
+    "checkedAt": "2026-12-12T09:43:00Z",
+    "note": "Same reading as CHF→EUR (2026-12-12 10:43, Claude in Chrome in the owner's browser, rate for electronic payments, latest update 11.12.2026 14:45): the bank buys euros at 0.9202 CHF per EUR. Price list from 1 July 2026: “PostFinance levies no credit fees for credit transfers from international postal and bank accounts.”"
+  },
+  {
+    "providerId": "revolut",
+    "corridorId": "CHF-EUR",
+    "status": "verified",
+    "sourceKind": "rule_based",
+    "feeMode": "deducted",
+    "fixedFee": "0",
+    "percentFee": "0",
+    "fxMarkup": "0",
+    "markupTier": {
+      "upTo": "1250",
+      "markupAbove": "0.01"
+    },
+    "sourceUrl": "https://cdn.revolut.com/terms_and_conditions/pdf/personal_fees_standard_for_swiss_clients_of_revolut_bank_uab_59eb6320_2.1.0_1763725496_en.pdf",
+    "checkedAt": "2026-12-12T09:47:00Z",
+    "note": "Re-check 2026-12-12: the Swiss fee document in force (applies from 21 November 2025; text read by Claude from the PDF) still says “Standard: Exchange limit of CHF 1250 per month. Fair usage fee of 1%”, weekday exchanges free, weekends 1% (not modelled), local payments and SEPA payments in euros free. The next version (2.1.1, applies from 19 December 2026; revolut.com/en-CH/legal/fees, read with Claude in Chrome 10:47) has the same values."
+  },
+  {
+    "providerId": "revolut",
+    "corridorId": "EUR-CHF",
+    "status": "verified",
+    "sourceKind": "rule_based",
+    "feeMode": "deducted",
+    "fixedFee": "0",
+    "percentFee": "0",
+    "fxMarkup": "0",
+    "markupTier": {
+      "upTo": "1250",
+      "markupAbove": "0.01",
+      "currency": "CHF"
+    },
+    "sourceUrl": "https://cdn.revolut.com/terms_and_conditions/pdf/personal_fees_standard_for_swiss_clients_of_revolut_bank_uab_59eb6320_2.1.0_1763725496_en.pdf",
+    "checkedAt": "2026-12-12T09:47:00Z",
+    "note": "Same re-check as CHF→EUR (2026-12-12): limit CHF 1250 per month in both directions, 1% fair usage fee above; local payments in the base currency free. Unchanged in the version applying from 19 December 2026."
+  },
+  {
+    "providerId": "yuh",
+    "corridorId": "CHF-EUR",
+    "status": "verified",
+    "sourceKind": "rule_based",
+    "feeMode": "deducted",
+    "fixedFee": "0",
+    "percentFee": "0",
+    "fxMarkup": "0.0095",
+    "sourceUrl": "https://www.yuh.com/en/pricing/",
+    "checkedAt": "2026-12-12T09:48:00Z",
+    "note": "Re-check 2026-12-12 10:48 (Claude in Chrome in the owner's browser; the same page fetched by Claude the same day): “Currency exchange fee 0.95%”, “interbank rate (a.k.a. mid-market rate) … plus a small fee of 0.95%, charged only when a currency is exchanged”; SEPA transfers in EUR free. Unchanged since 2026-11-06."
+  },
+  {
+    "providerId": "yuh",
+    "corridorId": "EUR-CHF",
+    "status": "verified",
+    "sourceKind": "rule_based",
+    "feeMode": "deducted",
+    "fixedFee": "0",
+    "percentFee": "0",
+    "fxMarkup": "0.0095",
+    "sourceUrl": "https://www.yuh.com/en/pricing/",
+    "checkedAt": "2026-12-12T09:48:00Z",
+    "note": "Same re-check as CHF→EUR (2026-12-12 10:48): one 0.95% currency exchange fee in either direction; bank transfers in Switzerland and Liechtenstein free. Unchanged since 2026-11-06."
   }
 ]
