@@ -28,5 +28,25 @@
     "fetchedAt": "2026-11-13T10:57:03Z",
     "sourceUrl": "https://api.frankfurter.dev/v2/rates?base=EUR&quotes=CHF&providers=ECB&from=2026-11-04&to=2026-11-06",
     "note": "Read by Claude from Frankfurter (ECB) for PostFinance EUR→CHF, whose rate was read on 2026-11-05: the hourly collector only looks back 10 days, so a later first run would never fetch this day. 1 / 0.918 = 1.08932, matching the stored CHF→EUR rate of the same day (1.0893)."
+  },
+  {
+    "base": "CHF",
+    "quote": "EUR",
+    "rate": "1.0756",
+    "source": "ecb",
+    "asOf": "2026-12-11",
+    "fetchedAt": "2026-12-12T10:05:00Z",
+    "sourceUrl": "https://api.frankfurter.dev/v2/rates?base=CHF&quotes=EUR&providers=ECB&from=2026-12-09&to=2026-12-12",
+    "note": "Read by Claude from Frankfurter (ECB) for PostFinance CHF→EUR, read on Saturday 2026-12-12: the reference rate of that day is Friday 11 December's. The hourly collector stores the same value in production; this entry gives the tests (fresh database) the same reference."
+  },
+  {
+    "base": "EUR",
+    "quote": "CHF",
+    "rate": "0.9297",
+    "source": "ecb",
+    "asOf": "2026-12-11",
+    "fetchedAt": "2026-12-12T10:05:00Z",
+    "sourceUrl": "https://api.frankfurter.dev/v2/rates?base=EUR&quotes=CHF&providers=ECB&from=2026-12-09&to=2026-12-12",
+    "note": "Read by Claude from Frankfurter (ECB) for PostFinance EUR→CHF, read on Saturday 2026-12-12 (reference: Friday 11 December). Same value the hourly collector stores in production."
   }
 ]

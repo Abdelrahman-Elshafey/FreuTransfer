@@ -93,7 +93,10 @@ Each rule names the mistake it prevents.
   the page, with type-only imports.
 - Production: the owner's OVH VPS + domain, Docker Compose with Postgres not exposed publicly,
   collectors as an hourly Compose service (ADR 0007), public access through a Cloudflare Tunnel with no open
-  ports (ADR 0004; UrConnections' Caddy owns 80/443 on that server). No Vercel/Neon.
+  ports (ADR 0004). The server is the owner's and hosts several projects: since 2026-12-03 its ports
+  80/443 belong to the server's own edge (repo `aelshafey-server`), which FreuTransfer doesn't use.
+  Every project on the server and the names/ports each has taken: `aelshafey-server/docs/PROJECTS.md`
+  (check it before adding a port, volume, bucket or image name). No Vercel/Neon.
   Stack: `compose.prod.yml` (images from `apps/*/Dockerfile`), runbook `docs/deploy.md`, releases
   and backups ADR 0006. Versions copied into Docker files are kept equal by `deploy/versions.test.ts`.
   Every service has the log limit the privacy page states and runs hardened (`deploy/compose.test.ts`);
