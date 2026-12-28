@@ -14,7 +14,7 @@ export const it: PagesText = {
         blocks: [
           {
             p: [
-              "Due direzioni: franchi svizzeri in euro ed euro in franchi svizzeri, da un conto presso il fornitore a un conto bancario nella zona euro o in Svizzera. Fornitori: Wise, Yuh, Revolut e PostFinance in entrambe le direzioni; Western Union da franchi a euro.",
+              "Due direzioni: franchi svizzeri in euro ed euro in franchi svizzeri, da un conto presso il fornitore a un conto bancario nella zona euro o in Svizzera. Fornitori: Wise, Yuh, Revolut e PostFinance, tutti in entrambe le direzioni.",
             ],
           },
           {
@@ -77,7 +77,7 @@ export const it: PagesText = {
                 "Secondo le tariffe pubblicate: il fornitore pubblica la sua commissione e il suo margine sul tasso di riferimento (Wise, Yuh, Revolut). Li applichiamo al tasso di riferimento di oggi, per qualsiasi importo.",
               ],
               [
-                "Manuale: il fornitore pubblica un tasso, non un margine (PostFinance, Western Union). Lo leggiamo a mano in un momento noto e ne teniamo la distanza dal tasso di riferimento di quel giorno; applicata al tasso di riferimento di oggi, dà una stima, contrassegnata con «approssimativo».",
+                "Manuale: il fornitore pubblica un tasso, non un margine (PostFinance). Lo leggiamo a mano in un momento noto e ne teniamo la distanza dal tasso di riferimento di quel giorno; applicata al tasso di riferimento di oggi, dà una stima, contrassegnata con «approssimativo».",
               ],
             ],
           },

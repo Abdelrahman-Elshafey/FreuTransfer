@@ -20,7 +20,7 @@ export const en: PagesText = {
         blocks: [
           {
             p: [
-              "Two directions: Swiss francs to euros, and euros to Swiss francs, from an account at the provider to a bank account in the euro area or in Switzerland. Providers: Wise, Yuh, Revolut and PostFinance in both directions; Western Union from francs to euros.",
+              "Two directions: Swiss francs to euros, and euros to Swiss francs, from an account at the provider to a bank account in the euro area or in Switzerland. Providers: Wise, Yuh, Revolut and PostFinance, all in both directions.",
             ],
           },
           {
@@ -83,7 +83,7 @@ export const en: PagesText = {
                 "Rule-based: the provider publishes its fee and its margin over the reference rate (Wise, Yuh, Revolut). We apply them to today's reference rate, for any amount.",
               ],
               [
-                "Manual: the provider publishes a rate, not a margin (PostFinance, Western Union). We read it by hand at a known time and keep its distance from that day's reference rate; applied to today's reference rate, it gives an estimate, marked “approximate”.",
+                "Manual: the provider publishes a rate, not a margin (PostFinance). We read it by hand at a known time and keep its distance from that day's reference rate; applied to today's reference rate, it gives an estimate, marked “approximate”.",
               ],
             ],
           },

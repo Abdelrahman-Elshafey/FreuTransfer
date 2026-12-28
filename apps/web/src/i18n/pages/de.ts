@@ -14,7 +14,7 @@ export const de: PagesText = {
         blocks: [
           {
             p: [
-              "Zwei Richtungen: Schweizer Franken in Euro und Euro in Schweizer Franken, von einem Konto beim Anbieter auf ein Bankkonto im Euroraum oder in der Schweiz. Anbieter: Wise, Yuh, Revolut und PostFinance in beide Richtungen; Western Union von Franken in Euro.",
+              "Zwei Richtungen: Schweizer Franken in Euro und Euro in Schweizer Franken, von einem Konto beim Anbieter auf ein Bankkonto im Euroraum oder in der Schweiz. Anbieter: Wise, Yuh, Revolut und PostFinance, alle in beide Richtungen.",
             ],
           },
           {
@@ -77,7 +77,7 @@ export const de: PagesText = {
                 "Regelbasiert: Der Anbieter veröffentlicht seine Gebühr und seinen Aufschlag auf den Referenzkurs (Wise, Yuh, Revolut). Wir wenden sie auf den heutigen Referenzkurs an, für jeden Betrag.",
               ],
               [
-                "Manuell: Der Anbieter veröffentlicht einen Kurs, keinen Aufschlag (PostFinance, Western Union). Wir lesen ihn zu einem bekannten Zeitpunkt von Hand ab und merken uns seinen Abstand zum Referenzkurs jenes Tages; auf den heutigen Referenzkurs angewandt, ergibt er eine Schätzung, markiert mit «ungefähr».",
+                "Manuell: Der Anbieter veröffentlicht einen Kurs, keinen Aufschlag (PostFinance). Wir lesen ihn zu einem bekannten Zeitpunkt von Hand ab und merken uns seinen Abstand zum Referenzkurs jenes Tages; auf den heutigen Referenzkurs angewandt, ergibt er eine Schätzung, markiert mit «ungefähr».",
               ],
             ],
           },

@@ -17,7 +17,7 @@ export type FeeRule = {
  * - `deducted`: the fee is taken out of what you pay: converted = total − fee.
  * - `on_top`: the fee is added on top of what's converted: total = converted + fee(converted).
  * `maxAmount`: the most the provider accepts per transfer (total paid); above it the offer can't
- * serve the amount (Western Union online: 4,700 CHF). No minimum or maximum fee and no fee tiers:
+ * serve the amount (an online limit, for example). No minimum or maximum fee and no fee tiers:
  * no provider has them (ADR 0015).
  */
 export type FeeModel = {
