@@ -270,5 +270,14 @@
     "sourceUrl": "https://www.yuh.com/en/pricing/",
     "checkedAt": "2026-12-12T09:48:00Z",
     "note": "Same re-check as CHF→EUR (2026-12-12 10:48): one 0.95% currency exchange fee in either direction; bank transfers in Switzerland and Liechtenstein free. Unchanged since 2026-11-06."
+  },
+  {
+    "providerId": "western-union",
+    "corridorId": "CHF-EUR",
+    "status": "verified",
+    "withdrawn": true,
+    "sourceUrl": "https://www.westernunion.com/ch/en/web/send-money/start",
+    "checkedAt": "2026-12-28T17:26:00Z",
+    "note": "Withdrawn by the owner, 2026-12-28 (ADR 0018). The last price is from 2026-11-13; at the re-check on 2026-12-12 the calculator offered only card and Google Pay, not the bank transfer (WU Pay) this price was for."
   }
 ]

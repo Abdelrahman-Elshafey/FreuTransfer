@@ -47,7 +47,7 @@ The full method, in four languages, is on the site's
 |---|---|---|
 | **ECB reference rate** via [Frankfurter](https://frankfurter.dev) | the fair rate | collected every hour; each response stored unchanged before it is read |
 | **Rule-based** (Wise, Yuh, Revolut) | published fee + markup | applied to today's reference rate, for any amount |
-| **Manual** (PostFinance, Western Union) | a published rate | read by hand at a known time; its distance from that day's reference rate is applied to today's (ADR 0010), marked "approximate" |
+| **Manual** (PostFinance) | a published rate | read by hand at a known time; its distance from that day's reference rate is applied to today's (ADR 0010), marked "approximate" |
 
 Every price carries its source link and the day it was checked, and is verified by hand before
 it is loaded. Guards keep wrong data off the ranking: a price not re-checked for more than 30
@@ -124,6 +124,7 @@ Each significant choice is an Architecture Decision Record in [`docs/adr`](docs/
 | [0013](docs/adr/0013-logs-without-full-ip-addresses.md) | Logs without full IP addresses |
 | [0014](docs/adr/0014-openapi-from-zod-schemas.md) | OpenAPI generated from the Zod schemas |
 | [0015](docs/adr/0015-fee-model-without-min-max-and-tiers.md) | Fee model without minimum/maximum fees and fee tiers |
+| [0018](docs/adr/0018-western-union-withdrawn.md) | Western Union withdrawn |
 
 ## Quick start
 
