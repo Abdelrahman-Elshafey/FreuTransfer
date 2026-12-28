@@ -1,15 +1,18 @@
 # FreuTransfer — Cost Comparer
 
+[![CI](https://github.com/Abdelrahman-Elshafey/FreuTransfer/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Abdelrahman-Elshafey/FreuTransfer/actions/workflows/ci.yml)
+[![Daily check of the live site](https://github.com/Abdelrahman-Elshafey/FreuTransfer/actions/workflows/monitor.yml/badge.svg)](https://github.com/Abdelrahman-Elshafey/FreuTransfer/actions/workflows/monitor.yml)
+
 What **really arrives** when you send money between **Switzerland and the euro area** (CHF → EUR
 and EUR → CHF), and how much of the cost is **hidden in the exchange rate**. In English, German,
 French and Italian.
 
 **Live:** https://freutransfer.aelshafey.com · **API:** [`/v1/openapi.json`](https://freutransfer.aelshafey.com/v1/openapi.json)
 and its [documentation page](https://freutransfer.aelshafey.com/en/api) · Status: stages 0–7 of
-the [roadmap](docs/progress.md)
+the [roadmap](docs/progress.md) done, stage 8 in progress
 
 <p>
-  <img src="docs/images/compare-desktop.png" alt="The comparison for 1,000 CHF to EUR: five providers ranked by total cost, each with what arrives, the visible fee, the cost hidden in the rate, and its source" width="68%">
+  <img src="docs/images/compare-desktop.png" alt="The comparison for 1,000 CHF to EUR: four providers ranked by total cost, each with what arrives, the visible fee, the cost hidden in the rate, and its source" width="68%">
   <img src="docs/images/compare-phone.png" alt="The same comparison in German on a phone, in dark mode" width="27%">
 </p>
 
@@ -86,7 +89,7 @@ flowchart LR
 | API | Express 5, Zod 4, OpenAPI 3.1 |
 | Data | PostgreSQL 18, Prisma 7 (no SQL built from strings) |
 | Page | React 19, Vite 8, Tailwind 4, plain-SVG charts (ADR 0012), CSS-only motion (ADR 0016) |
-| Quality | Vitest (about 490 tests; real Postgres and real nginx in Docker via Testcontainers), Biome, knip |
+| Quality | Vitest (about 520 tests; real Postgres and real nginx in Docker via Testcontainers), Biome, knip |
 | Production | Docker Compose on a VPS, Cloudflare Tunnel, GitHub Actions → GHCR, daily backups copied to Cloudflare R2, a daily check from outside that e-mails on any problem |
 
 ## Security and privacy
@@ -124,6 +127,8 @@ Each significant choice is an Architecture Decision Record in [`docs/adr`](docs/
 | [0013](docs/adr/0013-logs-without-full-ip-addresses.md) | Logs without full IP addresses |
 | [0014](docs/adr/0014-openapi-from-zod-schemas.md) | OpenAPI generated from the Zod schemas |
 | [0015](docs/adr/0015-fee-model-without-min-max-and-tiers.md) | Fee model without minimum/maximum fees and fee tiers |
+| [0016](docs/adr/0016-motion-header-and-footer.md) | Motion, a sticky header and a small footer |
+| [0017](docs/adr/0017-deploys-from-main.md) | Deploys from `main`; `dev` only for development |
 | [0018](docs/adr/0018-western-union-withdrawn.md) | Western Union withdrawn |
 
 ## Quick start
@@ -167,6 +172,12 @@ whose merge builds the images and, after the owner's approval, deploys them
 ([`docs/deploy.md`](docs/deploy.md), ADR 0017). The project rules are in [`CLAUDE.md`](CLAUDE.md), the scope in
 [`Project Plan.md`](Project%20Plan.md), each stage's log in [`docs/progress.md`](docs/progress.md),
 and the review method and its findings in [`review.md`](review.md).
+
+## Author
+
+Built and run by **Abdelrahman Elshafey**, a business-minded full-stack developer in Switzerland:
+[portfolio](https://www.aelshafey.com) · [case study](https://www.aelshafey.com/projects/freutransfer) ·
+[LinkedIn](https://www.linkedin.com/in/abdelrahman-elshafey-466752176/)
 
 ---
 
