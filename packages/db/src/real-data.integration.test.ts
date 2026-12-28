@@ -138,7 +138,10 @@ describe("data/manual on a fresh database", () => {
     "%s %s %s: %s %s, as on the provider's calculator",
     async (id, corridor, amount, what, expected) => {
       if (what === "fee") {
-        const row = (await compare(corridor, amount)).ranked.find((r) => r.offer.providerId === id);
+        // Ranked or past its re-check date: the fee is the same, and the test must not start
+        // failing 30 days after the last check (it ran against the clock).
+        const { ranked, stale } = await compare(corridor, amount);
+        const row = [...ranked, ...stale].find((r) => r.offer.providerId === id);
         expect(row?.quote.visibleFee.toString()).toBe(expected);
         return;
       }
