@@ -12,7 +12,7 @@ and its [documentation page](https://freutransfer.aelshafey.com/en/api) · Statu
 the [roadmap](docs/progress.md) done, stage 8 in progress
 
 <p>
-  <img src="docs/images/compare-desktop.png" alt="The comparison for 1,000 CHF to EUR: five providers ranked by total cost, each with what arrives, the visible fee, the cost hidden in the rate, and its source" width="68%">
+  <img src="docs/images/compare-desktop.png" alt="The comparison for 1,000 CHF to EUR: four providers ranked by total cost, each with what arrives, the visible fee, the cost hidden in the rate, and its source" width="68%">
   <img src="docs/images/compare-phone.png" alt="The same comparison in German on a phone, in dark mode" width="27%">
 </p>
 
@@ -50,7 +50,7 @@ The full method, in four languages, is on the site's
 |---|---|---|
 | **ECB reference rate** via [Frankfurter](https://frankfurter.dev) | the fair rate | collected every hour; each response stored unchanged before it is read |
 | **Rule-based** (Wise, Yuh, Revolut) | published fee + markup | applied to today's reference rate, for any amount |
-| **Manual** (PostFinance, Western Union) | a published rate | read by hand at a known time; its distance from that day's reference rate is applied to today's (ADR 0010), marked "approximate" |
+| **Manual** (PostFinance) | a published rate | read by hand at a known time; its distance from that day's reference rate is applied to today's (ADR 0010), marked "approximate" |
 
 Every price carries its source link and the day it was checked, and is verified by hand before
 it is loaded. Guards keep wrong data off the ranking: a price not re-checked for more than 30
@@ -89,7 +89,7 @@ flowchart LR
 | API | Express 5, Zod 4, OpenAPI 3.1 |
 | Data | PostgreSQL 18, Prisma 7 (no SQL built from strings) |
 | Page | React 19, Vite 8, Tailwind 4, plain-SVG charts (ADR 0012), CSS-only motion (ADR 0016) |
-| Quality | Vitest (about 490 tests; real Postgres and real nginx in Docker via Testcontainers), Biome, knip |
+| Quality | Vitest (about 520 tests; real Postgres and real nginx in Docker via Testcontainers), Biome, knip |
 | Production | Docker Compose on a VPS, Cloudflare Tunnel, GitHub Actions → GHCR, daily backups copied to Cloudflare R2, a daily check from outside that e-mails on any problem |
 
 ## Security and privacy
@@ -129,6 +129,7 @@ Each significant choice is an Architecture Decision Record in [`docs/adr`](docs/
 | [0015](docs/adr/0015-fee-model-without-min-max-and-tiers.md) | Fee model without minimum/maximum fees and fee tiers |
 | [0016](docs/adr/0016-motion-header-and-footer.md) | Motion, a sticky header and a small footer |
 | [0017](docs/adr/0017-deploys-from-main.md) | Deploys from `main`; `dev` only for development |
+| [0018](docs/adr/0018-western-union-withdrawn.md) | Western Union withdrawn |
 
 ## Quick start
 

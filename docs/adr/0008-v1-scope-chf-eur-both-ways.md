@@ -1,6 +1,6 @@
 # ADR 0008: v1 compares CHF⇄EUR only; Western Union added for CHF→EUR
 
-- **Status:** accepted (owner, 2026-11-13)
+- **Status:** accepted (owner, 2026-11-13); Western Union withdrawn on 2026-12-28 (ADR 0018)
 - **Date:** 2026-11-13
 - **Supersedes:** the corridor list of Project Plan §2 (CHF→GBP, CHF→EGP, CHF→RSD) and the CBE/NBS
   sources in ADR 0003

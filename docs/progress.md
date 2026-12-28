@@ -2,7 +2,7 @@
 
 Roadmap from `Project Plan.md` §7. Updated at the end of every stage.
 
-**Now:** stages 0–6 done: v0.1 is live at https://freutransfer.aelshafey.com (four languages, automatic deploys after the owner's approval, backups with off-site copies in Cloudflare R2, the reference rate collected from Frankfurter every hour with a warning when it is older than 5 days; ADR 0006, ADR 0007, `docs/deploy.md`). **Stage 5 done (2026-11-14):** both directions CHF⇄EUR with Wise, Yuh, Revolut, PostFinance and Western Union (CHF→EUR), chosen on the page (ADR 0008–0010). **Stage 6 done (2026-11-18):** design foundation (ADR 0011), breakdown, caveats, my bank vs best, and two plain-SVG charts (ADR 0012): cost by amount and the reference rate over time (`/v1/history`). **Stage 7 done (2026-11-19):** 7a security headers and request limit, 7b language URLs, 7c methodology and privacy pages (no imprint, owner's choice), logs without full IP addresses (ADR 0013), 7d the OpenAPI description and the API page (ADR 0014), 7e the README for reviewers and a favicon. **Next:** stage 8 (backlog) is open; the owner chooses what comes first. Collector fix for windows starting on a weekend merged. Open for the owner: Revolut's weekend markup.
+**Now:** stages 0–6 done: v0.1 is live at https://freutransfer.aelshafey.com (four languages, automatic deploys after the owner's approval, backups with off-site copies in Cloudflare R2, the reference rate collected from Frankfurter every hour with a warning when it is older than 5 days; ADR 0006, ADR 0007, `docs/deploy.md`). **Stage 5 done (2026-11-14):** both directions CHF⇄EUR with Wise, Yuh, Revolut and PostFinance, chosen on the page (ADR 0008–0010; Western Union withdrawn on 2026-12-28, ADR 0018). **Stage 6 done (2026-11-18):** design foundation (ADR 0011), breakdown, caveats, my bank vs best, and two plain-SVG charts (ADR 0012): cost by amount and the reference rate over time (`/v1/history`). **Stage 7 done (2026-11-19):** 7a security headers and request limit, 7b language URLs, 7c methodology and privacy pages (no imprint, owner's choice), logs without full IP addresses (ADR 0013), 7d the OpenAPI description and the API page (ADR 0014), 7e the README for reviewers and a favicon. **Next:** stage 8 (backlog) is open; the owner chooses what comes first. Collector fix for windows starting on a weekend merged. Open for the owner: Revolut's weekend markup.
 
 | # | Stage | Status | What it delivers | Done when |
 |---|---|---|---|---|
@@ -553,3 +553,18 @@ Legend: ✅ done · 🟡 in progress · ⏭️ next · ⬜ not started
   fast-forward of `main` to `dev`, because the server's current script still accepts only `dev`
   commits. All merged branches deleted (21, plus the obsolete `step-7/review-fixes`, whose
   commits were all in `dev` already).
+- **2026-12-12:** price re-check on `step-8/recheck-2026-12` (every price was due: checks of 5–13
+  Nov, 30-day limit). Read with Claude in Chrome in the owner's browser (calculators need a real
+  browser) and confirmed from the sources' own text (Yuh page, Revolut and PostFinance PDFs).
+  Unchanged: Wise both ways (fees to the cent at 100/1,000/5,000), Yuh 0.95%, Revolut CHF 1,250 +
+  1% (also in its version from 19 Dec 2026). New PostFinance reading (EUR sell 0.9426, buy 0.9202,
+  11.12.2026 14:45), fees free per its price list from 1 July 2026; ECB rates of 11 Dec added to
+  `mid-rates.json` so the tests measure it against its own day. Open: Western Union (the calculator
+  offered only card/Google Pay, not WU Pay) and Wise's volume discount above 20,000 CHF a month
+  (not modelled).
+- **2026-12-28:** the 12 Dec re-check released to `main` (PR #47): until then the live site had ranked
+  no provider since about 13 Dec, because the new prices were only in `dev`. A re-check counts only
+  once it is released. The Wise fee tests no longer depend on the price's age (PR #49).
+- **2026-12-28 (2):** **Western Union withdrawn** (owner, ADR 0018) on `step-8/withdraw-western-union`:
+  a withdrawal entry, the methodology page in four languages, README and its desktop screenshot,
+  plan and feasibility. A test checks that it is offered in neither direction.

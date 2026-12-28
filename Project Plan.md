@@ -23,12 +23,12 @@ best first, and splits the cost into the **visible fee** and the **hidden cost i
   CHF→RSD dropped). Bank transfer → bank account only.
 - **Providers, only where exact public values exist** (owner, 2026-11-10; sources in `docs/feasibility.md`):
   - **rule-based** from published pricing: Wise (its own calculator/pricing page), Yuh, Revolut: both directions
-  - **manual**: PostFinance (published rate sheet / converter), both directions; **Western Union, CHF→EUR
-    only** (its own calculator; owner, 2026-11-13). Claude researches with links; the owner verifies.
+  - **manual**: PostFinance (published rate sheet / converter), both directions. Claude researches
+    with links; the owner verifies.
   - **dropped:** ZKB, Remitly, WorldRemit, TransferGo, XE (owner, 2026-11-06); OFX, cantonal banks,
     UBS (publishes only "up to 1.70%"), Raiffeisen (prices per regional bank), EU banks (no source
     without Wise data) (owner, 2026-11-10: keep only exact values); Alpian (owner, 2026-11-10);
-    PayPal, Migros Bank, Western Union EUR→CHF (owner, 2026-11-13, ADR 0008).
+    PayPal, Migros Bank (owner, 2026-11-13, ADR 0008); Western Union (owner, 2026-12-28, ADR 0018).
 - **Only automated source:** Frankfurter (mid-market rate). See ADR 0003.
 - **Languages:** English, German, French, Italian, from v1 (owner, 2026-11-09). See §5a and ADR 0005.
 
@@ -124,13 +124,13 @@ Decided by the owner (2026-11-06):
 - Re-check period before manual data counts as stale: **30 days** (`RECHECK_DAYS` in core).
 - No extra Swiss/EU banks for now: v1 providers are those in §2.
 - (2026-11-10) Only providers with exact public values; UBS, Raiffeisen, Western Union, cantonal and
-  EU banks and OFX dropped. (2026-11-13: Western Union back for CHF→EUR, ADR 0008.) Golden test 3 skipped. Translations accepted, formal register.
+  EU banks and OFX dropped. (2026-11-13: Western Union back for CHF→EUR, ADR 0008; withdrawn 2026-12-28, ADR 0018.) Golden test 3 skipped. Translations accepted, formal register.
 - (2026-11-10) Production at `freutransfer.aelshafey.com`; deploys and backups as in ADR 0006
   (CI images, first deploy by hand then approved automatic deploys, backups every 24 h and before each
   deploy, copied to Cloudflare R2).
 - Languages (2026-11-09): English, German, French and Italian from v1; Swiss number formatting in all.
 - (2026-11-12) The collector runs as an hourly Compose service (ADR 0007).
-- (2026-11-13) v1 = CHF→EUR and EUR→CHF; Western Union added for CHF→EUR; PayPal and Migros not
+- (2026-11-13) v1 = CHF→EUR and EUR→CHF; Western Union added for CHF→EUR (until 2026-12-28, ADR 0018); PayPal and Migros not
   added; Wise's comparison data only as a cross-check (ADR 0008).
 - (2026-11-13) A reference rate published **more than 5 days** ago (`MID_RATE_MAX_AGE_DAYS` in core)
   is too old: the comparison is still shown, with a warning in all four languages.
