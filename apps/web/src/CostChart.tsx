@@ -13,7 +13,7 @@ import { h2, section } from "./ui.ts";
 // JS numbers here only to place points on screen; every label shows the API's string via Intl.
 
 const HEIGHT = 260;
-/** Wide enough for "2.33%  Western Union": names in the readout are never cut. */
+/** Wide enough for "1.37%  PostFinance" and longer: names in the readout are never cut. */
 const READOUT_WIDTH = 208;
 const PAD = { top: 12, right: 20, bottom: 36, left: 52 };
 

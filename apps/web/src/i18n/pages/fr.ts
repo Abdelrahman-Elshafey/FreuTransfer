@@ -14,7 +14,7 @@ export const fr: PagesText = {
         blocks: [
           {
             p: [
-              "Deux sens : francs suisses en euros, et euros en francs suisses, d’un compte chez le prestataire vers un compte bancaire dans la zone euro ou en Suisse. Prestataires : Wise, Yuh, Revolut et PostFinance dans les deux sens ; Western Union des francs vers les euros.",
+              "Deux sens : francs suisses en euros, et euros en francs suisses, d’un compte chez le prestataire vers un compte bancaire dans la zone euro ou en Suisse. Prestataires : Wise, Yuh, Revolut et PostFinance, tous dans les deux sens.",
             ],
           },
           {
@@ -77,7 +77,7 @@ export const fr: PagesText = {
                 "Selon les tarifs publiés : le prestataire publie ses frais et sa marge sur le taux de référence (Wise, Yuh, Revolut). Nous les appliquons au taux de référence du jour, pour tout montant.",
               ],
               [
-                "Manuel : le prestataire publie un taux, pas une marge (PostFinance, Western Union). Nous le relevons à la main à un moment connu et retenons son écart avec le taux de référence de ce jour-là ; appliqué au taux de référence du jour, il donne une estimation, marquée « approximatif ».",
+                "Manuel : le prestataire publie un taux, pas une marge (PostFinance). Nous le relevons à la main à un moment connu et retenons son écart avec le taux de référence de ce jour-là ; appliqué au taux de référence du jour, il donne une estimation, marquée « approximatif ».",
               ],
             ],
           },

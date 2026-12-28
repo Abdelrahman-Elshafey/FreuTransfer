@@ -13,7 +13,6 @@ provider prices rule-based or manual, no Wise API data). The values themselves l
 | Yuh | fintech | rule-based | yuh.com/en/pricing: 0.95% over mid-market, SEPA in EUR free | ✅ verified 2026-11-06 |
 | Revolut | fintech | rule-based | Fee document for Swiss clients (Revolut Bank UAB, from 21 Nov 2025): Standard plan CHF 1'250/month free, 1% above; SEPA free | ✅ verified 2026-11-10 |
 | PostFinance | bank | manual | Rate sheet "electronic payments" / currency converter (rate read by the owner) | ✅ verified 2026-11-06 (golden test 2) |
-| Western Union | money transfer operator | manual | Its own calculator, westernunion.com/ch (bank transfer in, bank account out): fee 0.00 CHF, rate 1.054014 (displayed rounded as 1.0540; derived from 100 → 105.40, 1,000 → 1,054.01 and 4,700 → 4,953.87 EUR), online limit 4,700 CHF; same rate to Italy and Spain | ✅ read by the owner 2026-11-13 09:25 (added by ADR 0008); in the data since 5c |
 
 **Not modelled in the prices:** Revolut's allowance being per month (priced as unused; shown as
 a caveat since 6c); a provider's maximum per transfer (shown as a caveat since 6c); fees the
@@ -37,10 +36,6 @@ reference rate of 2026-11-05 (0.918, ECB) for PostFinance's reading of that day.
 every calculator reading above to the cent from the stored entries
 (`packages/db/src/real-data.integration.test.ts`).
 
-Western Union is not offered for EUR→CHF: its price depends on the sending country (ADR 0008). (A
-reading from Spain on 2026-11-13, paid by card: 0.9187 CHF per EUR, no fee, up to 3,000 EUR. Not a
-Swiss offer, so not used.)
-
 **Dropped corridors** (owner, 2026-11-13, ADR 0008): CHF→GBP, CHF→EGP, CHF→RSD.
 
 ## Dropped
@@ -55,7 +50,7 @@ Swiss offer, so not used.)
 | UBS | Price list gives only "up to 1.70%"; FX calculator shows no rates | owner, 2026-11-10 |
 | Raiffeisen | Each regional bank sets its own prices; rate pages are rendered by JavaScript | owner, 2026-11-10 |
 | Cantonal banks | Owner's choice: none in v1 | owner, 2026-11-10 |
-| Western Union | Prices only in its live calculator (back for CHF→EUR, read by the owner: ADR 0008); EUR→CHF stays out: price depends on the sending country | owner, 2026-11-10 / 2026-11-13 |
+| Western Union | Offered for CHF→EUR from 2026-11-13 (its own calculator, bank transfer through WU Pay: no fee, rate 1.054014, up to 4,700 CHF; ADR 0008). Withdrawn: on 2026-12-12 the calculator offered only card and Google Pay (ADR 0018). Never offered for EUR→CHF: the price depends on the sending country | owner, 2026-11-13 / 2026-12-28 |
 | EU banks (EUR→CHF) | No exact source without Wise's comparison data (ADR 0003) | owner, 2026-11-10 |
 | Alpian | Owner's choice: not in v1 | owner, 2026-11-10 |
 | PayPal | Fee policy blocks automated reading; delivers to a PayPal balance, not a bank account | owner, 2026-11-13 |

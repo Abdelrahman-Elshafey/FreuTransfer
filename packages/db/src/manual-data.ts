@@ -62,7 +62,7 @@ const feeBase = {
   feeMode: z.enum(["deducted", "on_top"]),
   fixedFee: decimal,
   percentFee: decimal,
-  /** The most the provider accepts, in the source currency (e.g. Western Union online: 4,700 CHF). */
+  /** The most the provider accepts, in the source currency (e.g. an online limit). */
   maxAmount: decimal.refine((v) => /[1-9]/.test(v), "must be more than 0").optional(),
   sourceUrl: link,
   checkedAt: z.iso.datetime(),
