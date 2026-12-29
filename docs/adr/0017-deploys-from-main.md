@@ -16,8 +16,10 @@ owner moved that up: `dev` is for development, `main` is what runs in production
 - **The deploy key can deploy only commits on `main`.** `scripts/deploy.sh` checks that the commit
   is part of `origin/main`'s history (the newest or an older one, for a rollback). An unreleased
   commit on `dev` is refused (`deploy/deploy-script.test.ts`).
-- **GitHub's default branch stays `dev`**, so new pull requests target `dev` by default. The daily
-  monitor runs from it, which is fine because it only checks the live site from outside.
+- **GitHub's default branch is `main`** (owner, 2026-12-28; it was to stay `dev` until then), so
+  visitors see the released code and README. The daily monitor runs from it: a change to the monitor
+  takes effect with the next release. New pull requests target `main` by default, so for a step
+  branch the base has to be set to `dev`.
 
 ## The switch (once)
 The server runs phase 1 of its *current* `deploy.sh`, and that copy still accepts only commits on
