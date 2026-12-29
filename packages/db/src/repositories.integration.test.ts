@@ -461,7 +461,7 @@ describe("limits (stage 5a)", () => {
     expect(wu?.fees.maxAmount?.toString()).toBe("4700.00 CHF");
   });
 
-  it("reads a tier limit in its own currency (Revolut EUR→CHF: CHF 1'250)", async () => {
+  it("reads a tier limit in its own currency (Revolut EUR→CHF: CHF 1'250) and a weekend markup", async () => {
     await db.feeSchedule.create({
       data: {
         providerId: "revolut",
@@ -472,6 +472,7 @@ describe("limits (stage 5a)", () => {
         fxMarkupTierUpTo: "1250",
         fxMarkupAbove: "0.01",
         fxMarkupTierCurrency: "CHF",
+        fxMarkupWeekend: "0.01",
         sourceUrl: "https://example.test/revolut-eur-chf",
         checkedAt,
       },
@@ -481,6 +482,35 @@ describe("limits (stage 5a)", () => {
     );
     const tier = revolut?.pricing.kind === "markup" ? revolut.pricing.tier : undefined;
     expect(tier?.upTo.toString()).toBe("1250.00 CHF"); // not EUR, the corridor's source
+    expect(revolut?.pricing.kind === "markup" && revolut.pricing.weekendMarkup?.toString()).toBe(
+      "0.01",
+    );
+  });
+
+  it("refuses a weekend markup of 0, and one on a manual rate", async () => {
+    const base = {
+      providerId: "yuh",
+      corridorId: "CHF-EUR",
+      feeMode: "deducted" as const,
+      sourceUrl: "https://example.test",
+      checkedAt: new Date("2026-11-13T09:02:00Z"),
+    };
+    await expect(
+      db.feeSchedule.create({
+        data: { ...base, sourceKind: "rule_based", fxMarkup: "0", fxMarkupWeekend: "0" },
+      }),
+    ).rejects.toThrow(/fee_schedules_markup_weekend_check/);
+    await expect(
+      db.feeSchedule.create({
+        data: {
+          ...base,
+          sourceKind: "manual",
+          providerRate: "1.07",
+          rateCapturedAt: base.checkedAt,
+          fxMarkupWeekend: "0.01",
+        },
+      }),
+    ).rejects.toThrow(/fee_schedules_markup_weekend_check/);
   });
 
   it("refuses a maximum amount of 0 and a tier currency without a tier", async () => {

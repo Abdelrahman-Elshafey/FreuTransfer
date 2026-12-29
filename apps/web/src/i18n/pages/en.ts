@@ -25,6 +25,11 @@ export const en: PagesText = {
           },
           {
             p: [
+              "The prices are for customers in Switzerland, in both directions. In another country the same provider can have a different price list.",
+            ],
+          },
+          {
+            p: [
               "Only providers that publish exact prices are included, so every number can be traced back to a source. Each price shows its source and the day it was checked.",
             ],
           },
@@ -106,7 +111,7 @@ export const en: PagesText = {
             list: [
               ["Fees the recipient's bank may charge for an incoming payment."],
               [
-                "Rates that change during the day, and markups some providers add at weekends or outside market hours.",
+                "Rates that change during the day, and what a provider adds at weekends or outside market hours: Revolut charges 1% on exchanges from Friday 5 pm to Sunday 6 pm New York time (usually Friday 23:00 to midnight on Sunday in Switzerland), and the page says so.",
               ],
               [
                 "Allowances that depend on what you exchanged earlier: Revolut's free monthly amount is assumed unused, and the page says so.",

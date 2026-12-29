@@ -42,6 +42,7 @@ export const it: Messages = {
     none: "Ancora nessun dato verificato.",
     staleHeading: (days) => `Non ricontrollati da oltre ${days} giorni`,
     unavailableHeading: "Non in questo confronto",
+    customers: "I prezzi valgono per i clienti in Svizzera.",
     notIncluded:
       "Non inclusi: eventuali costi della banca del beneficiario per un pagamento in entrata.",
   },
@@ -108,6 +109,8 @@ export const it: Messages = {
   caveats: {
     monthly_allowance: (amount) =>
       `Nessuna maggiorazione sui primi ${amount} cambiati ogni mese; i cambi effettuati prima nel mese ne vengono detratti.`,
+    weekend_markup: (percent) =>
+      `I cambi nel fine settimana costano ${percent}; il prezzo indicato vale dal lunedì al venerdì.`,
     amount_limit: (amount) => `Al massimo ${amount} per bonifico.`,
   },
   errors: {

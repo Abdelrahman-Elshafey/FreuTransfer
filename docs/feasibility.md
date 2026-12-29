@@ -16,9 +16,10 @@ provider prices rule-based or manual, no Wise API data). The values themselves l
 
 **Not modelled in the prices:** Revolut's allowance being per month (priced as unused; shown as
 a caveat since 6c); a provider's maximum per transfer (shown as a caveat since 6c); fees the
-recipient's bank may charge (a page-wide "not included" note since 6c); **weekend markups (Revolut
-1%): open**, waiting for the owner to confirm the wording and hours in Revolut's Swiss fee document
-(owner, 2026-11-14), then added as data.
+recipient's bank may charge (a page-wide "not included" note since 6c); Revolut's 1% on exchanges at
+the weekend (Friday 5pm to Sunday 6pm New York time; shown as a caveat since 2026-12-29, wording from
+the owner's copy of the Swiss fee document). All prices are for customers in Switzerland, and the
+page says so.
 
 ## EUR→CHF (stage 5, researched 2026-11-13)
 

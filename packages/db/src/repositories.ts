@@ -36,6 +36,7 @@ type OfferRow = {
   fx_markup_tier_up_to: DbDecimal | null;
   fx_markup_above: DbDecimal | null;
   fx_markup_tier_currency: string | null;
+  fx_markup_weekend: DbDecimal | null;
   provider_rate: DbDecimal | null;
   rate_captured_at: Date | null;
   source_url: string;
@@ -61,6 +62,7 @@ export class PrismaOfferRepository implements OfferRepository {
           fs.source_kind::text AS source_kind, fs.fee_mode::text AS fee_mode,
           fs.fixed_fee, fs.percent_fee, fs.max_amount,
           fs.fx_markup, fs.fx_markup_tier_up_to, fs.fx_markup_above, fs.fx_markup_tier_currency,
+          fs.fx_markup_weekend,
           fs.provider_rate, fs.rate_captured_at,
           fs.source_url, fs.checked_at
         FROM fee_schedules fs
@@ -184,7 +186,9 @@ function toPricing(row: OfferRow, source: CurrencyCode, target: CurrencyCode): P
             },
           }
         : {};
-    return { kind: "markup", markup: dec(row.fx_markup), ...tier };
+    const weekend =
+      row.fx_markup_weekend === null ? {} : { weekendMarkup: dec(row.fx_markup_weekend) };
+    return { kind: "markup", markup: dec(row.fx_markup), ...tier, ...weekend };
   }
   if (row.provider_rate !== null && row.rate_captured_at !== null) {
     return {

@@ -94,6 +94,8 @@ function toCaveatDto(caveat: Caveat): CaveatDto {
   switch (caveat.code) {
     case "monthly_allowance":
       return { code: caveat.code, allowance: caveat.allowance.toJSON() };
+    case "weekend_markup":
+      return { code: caveat.code, percent: toFixedString(caveat.markup.times(100), 2) };
     case "amount_limit":
       return { code: caveat.code, max: caveat.max.toJSON() };
   }

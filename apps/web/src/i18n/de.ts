@@ -42,6 +42,7 @@ export const de: Messages = {
     none: "Noch keine geprüften Anbieterdaten.",
     staleHeading: (days) => `Seit über ${days} Tagen nicht mehr überprüft`,
     unavailableHeading: "Nicht in diesem Vergleich",
+    customers: "Die Preise gelten für Kundinnen und Kunden in der Schweiz.",
     notIncluded:
       "Nicht enthalten: allfällige Gebühren der Empfängerbank für eine eingehende Zahlung.",
   },
@@ -109,6 +110,8 @@ export const de: Messages = {
   caveats: {
     monthly_allowance: (amount) =>
       `Kein Aufschlag auf die ersten ${amount}, die Sie pro Monat wechseln; frühere Wechsel in diesem Monat zählen mit.`,
+    weekend_markup: (percent) =>
+      `Wechsel am Wochenende kosten ${percent}; der gezeigte Preis gilt unter der Woche.`,
     amount_limit: (amount) => `Höchstens ${amount} pro Überweisung.`,
   },
   errors: {

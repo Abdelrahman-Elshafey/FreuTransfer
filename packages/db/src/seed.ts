@@ -182,6 +182,7 @@ const COMPARED_FIELDS = [
   "fxMarkupTierUpTo",
   "fxMarkupAbove",
   "fxMarkupTierCurrency",
+  "fxMarkupWeekend",
   "providerRate",
   "rateCapturedAt",
   "sourceUrl",
@@ -230,6 +231,7 @@ function toRow(entry: FeeScheduleEntry) {
       fxMarkupTierUpTo: entry.markupTier?.upTo ?? null,
       fxMarkupAbove: entry.markupTier?.markupAbove ?? null,
       fxMarkupTierCurrency: entry.markupTier?.currency ?? null,
+      fxMarkupWeekend: entry.weekendMarkup ?? null,
       providerRate: null,
       rateCapturedAt: null,
     };
@@ -243,6 +245,7 @@ function toRow(entry: FeeScheduleEntry) {
     fxMarkupTierUpTo: null,
     fxMarkupAbove: null,
     fxMarkupTierCurrency: null,
+    fxMarkupWeekend: null,
     providerRate: entry.providerRate,
     rateCapturedAt: new Date(entry.rateCapturedAt),
   };

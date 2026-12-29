@@ -15,6 +15,8 @@ export type SourceKind = "rule_based" | "manual";
  *   With `tier`, `markup` applies to the converted amount up to `tier.upTo` and `tier.markupAbove`
  *   to the part above it: a monthly allowance (Revolut: 0% up to CHF 1'250 a month, 1% beyond),
  *   priced as if none of it was used yet (the "monthly_allowance" caveat says so).
+ *   `weekendMarkup` is what the provider adds to an exchange at the weekend. It is not in the
+ *   price, which is the weekday one (the "weekend_markup" caveat says so).
  * - `rate`: a rate read by hand at a known time (manual); its distance from that day's mid is
  *   applied to today's mid (ADR 0010).
  */
@@ -23,6 +25,7 @@ export type Pricing =
       readonly kind: "markup";
       readonly markup: Decimal;
       readonly tier?: { readonly upTo: Money; readonly markupAbove: Decimal };
+      readonly weekendMarkup?: Decimal;
     }
   | { readonly kind: "rate"; readonly rate: Rate; readonly capturedAt: Date };
 

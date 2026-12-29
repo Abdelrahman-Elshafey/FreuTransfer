@@ -42,6 +42,7 @@ export const fr: Messages = {
     none: "Pas encore de données vérifiées.",
     staleHeading: (days) => `Pas revérifié depuis plus de ${days} jours`,
     unavailableHeading: "Absents de cette comparaison",
+    customers: "Les prix sont ceux destinés aux clients en Suisse.",
     notIncluded:
       "Non inclus : les éventuels frais de la banque du bénéficiaire pour un paiement entrant.",
   },
@@ -109,6 +110,8 @@ export const fr: Messages = {
   caveats: {
     monthly_allowance: (amount) =>
       `Aucune majoration sur les premiers ${amount} changés par mois ; les changes effectués plus tôt dans le mois en sont déduits.`,
+    weekend_markup: (percent) =>
+      `Les changes effectués le week-end coûtent ${percent} ; le prix affiché vaut en semaine.`,
     amount_limit: (amount) => `Au maximum ${amount} par virement.`,
   },
   errors: {

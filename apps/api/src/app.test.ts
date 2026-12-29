@@ -100,7 +100,7 @@ describe("GET /v1/compare", () => {
     expect(res.body.stale[0].vsCheapest).toBeNull();
   });
 
-  it("sends caveats as codes with their amounts as strings, never sentences", async () => {
+  it("sends caveats as codes with their values as strings, never sentences", async () => {
     // Revolut-style allowance (0% up to CHF 1'250 a month) and a Western Union-style limit.
     const revolut: ProviderOffer = {
       ...yuh,
@@ -110,6 +110,7 @@ describe("GET /v1/compare", () => {
         kind: "markup",
         markup: new Decimal("0"),
         tier: { upTo: Money.of("1250", "CHF"), markupAbove: new Decimal("0.01") },
+        weekendMarkup: new Decimal("0.01"),
       },
     };
     const limited: ProviderOffer = {
@@ -128,7 +129,10 @@ describe("GET /v1/compare", () => {
     );
     expect(caveats).toEqual({
       yuh: [],
-      revolut: [{ code: "monthly_allowance", allowance: { amount: "1250.00", currency: "CHF" } }],
+      revolut: [
+        { code: "monthly_allowance", allowance: { amount: "1250.00", currency: "CHF" } },
+        { code: "weekend_markup", percent: "1.00" }, // 0.01 × 100
+      ],
       wu: [{ code: "amount_limit", max: { amount: "4700.00", currency: "CHF" } }],
     });
   });
@@ -408,7 +412,7 @@ describe("GET /v1/history", () => {
 describe("every answer matches its documented schema", () => {
   const exact = (schema: z.ZodType, body: unknown) => expect(schema.parse(body)).toEqual(body);
 
-  it("a comparison with ranked, manual, stale and unavailable rows and both caveats", async () => {
+  it("a comparison with ranked, manual, stale and unavailable rows and every caveat", async () => {
     const manual: ProviderOffer = {
       ...yuh,
       providerId: "bank",
@@ -422,6 +426,7 @@ describe("every answer matches its documented schema", () => {
         kind: "markup",
         markup: new Decimal("0"),
         tier: { upTo: Money.of("1250", "CHF"), markupAbove: new Decimal("0.01") },
+        weekendMarkup: new Decimal("0.01"),
       },
     };
     const limited: ProviderOffer = {
@@ -453,7 +458,7 @@ describe("every answer matches its documented schema", () => {
       true,
     );
     expect(new Set(body.results.flatMap((r) => r.caveats.map((c) => c.code)))).toEqual(
-      new Set(["monthly_allowance", "amount_limit"]),
+      new Set(["monthly_allowance", "weekend_markup", "amount_limit"]),
     );
     expect(body.stale.map((r) => [r.providerId, r.vsCheapest])).toEqual([["old", null]]);
     expect(body.unavailable.map((u) => u.reason)).toEqual(["amount_not_supported"]);

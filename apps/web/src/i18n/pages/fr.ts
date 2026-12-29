@@ -19,6 +19,11 @@ export const fr: PagesText = {
           },
           {
             p: [
+              "Les prix sont ceux destinés aux clients en Suisse, dans les deux sens. Dans un autre pays, le même prestataire peut avoir une autre liste de prix.",
+            ],
+          },
+          {
+            p: [
               "Seuls les prestataires qui publient des prix exacts sont inclus, pour que chaque chiffre puisse être rattaché à une source. Chaque prix indique sa source et le jour où il a été vérifié.",
             ],
           },
@@ -100,7 +105,7 @@ export const fr: PagesText = {
             list: [
               ["Les frais que la banque du bénéficiaire peut facturer pour un paiement entrant."],
               [
-                "Les taux qui changent au cours de la journée, et les majorations que certains prestataires appliquent le week-end ou en dehors des heures de marché.",
+                "Les taux qui changent au cours de la journée, et ce qu’un prestataire ajoute le week-end ou en dehors des heures de marché : Revolut facture 1 % sur les changes du vendredi 17 h au dimanche 18 h, heure de New York (en Suisse, en général du vendredi 23 h au dimanche minuit), et la page le précise.",
               ],
               [
                 "Les franchises qui dépendent de ce que vous avez changé auparavant : la franchise mensuelle de Revolut est supposée inutilisée, et la page le précise.",

@@ -19,6 +19,11 @@ export const it: PagesText = {
           },
           {
             p: [
+              "I prezzi valgono per i clienti in Svizzera, in entrambe le direzioni. In un altro Paese lo stesso fornitore può avere un altro listino prezzi.",
+            ],
+          },
+          {
+            p: [
               "Sono inclusi solo i fornitori che pubblicano prezzi esatti, così che ogni cifra possa essere ricondotta a una fonte. Ogni prezzo indica la sua fonte e il giorno in cui è stato verificato.",
             ],
           },
@@ -102,7 +107,7 @@ export const it: PagesText = {
                 "Le commissioni che la banca del destinatario può addebitare per un pagamento in entrata.",
               ],
               [
-                "I tassi che cambiano durante la giornata, e le maggiorazioni che alcuni fornitori applicano nel fine settimana o fuori dagli orari di mercato.",
+                "I tassi che cambiano durante la giornata, e ciò che un fornitore aggiunge nel fine settimana o fuori dagli orari di mercato: Revolut addebita l’1% sui cambi dalle 17 di venerdì alle 18 di domenica, ora di New York (in Svizzera di solito dalle 23 di venerdì alla mezzanotte di domenica), e la pagina lo indica.",
               ],
               [
                 "Le franchigie che dipendono da ciò che ha cambiato in precedenza: la franchigia mensile di Revolut è considerata non utilizzata, e la pagina lo indica.",

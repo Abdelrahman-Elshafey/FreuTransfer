@@ -107,6 +107,9 @@ model FeeSchedule {
   /// rule_based only, optional: the currency of fxMarkupTierUpTo when it is not the corridor's
   /// source currency (e.g. Revolut's allowance is CHF 1'250 also for EUR→CHF). Empty = source.
   fxMarkupTierCurrency String?     @map("fx_markup_tier_currency") @db.Char(3)
+  /// rule_based only, optional: the markup on an exchange at the weekend, as a fraction (Revolut 1%).
+  /// Shown as a caveat; the price is the weekday one.
+  fxMarkupWeekend      Decimal?    @map("fx_markup_weekend") @db.Decimal(20, 10)
   /// manual only: the provider's own rate as read, 1 source = rate × target.
   providerRate         Decimal?    @map("provider_rate") @db.Decimal(20, 10)
   /// manual only: when that rate was read.
