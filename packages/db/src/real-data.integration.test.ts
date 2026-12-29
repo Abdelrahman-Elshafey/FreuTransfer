@@ -135,4 +135,15 @@ describe("data/manual on a fresh database", () => {
     const ids = [...ranked, ...stale, ...unavailable].map((r) => r.offer.providerId).sort();
     expect(ids).toEqual(["postfinance", "revolut", "wise", "yuh"]);
   });
+
+  // The owner's question of 2026-12-28: 0.00 is Revolut's weekday price only.
+  it.each(["CHF-EUR", "EUR-CHF"])(
+    "%s: Revolut's row names its 1%% at weekends",
+    async (corridor) => {
+      const { ranked, stale } = await compare(corridor, "1000");
+      const revolut = [...ranked, ...stale].find((r) => r.offer.providerId === "revolut");
+      const weekend = revolut?.caveats.find((c) => c.code === "weekend_markup");
+      expect(weekend?.markup.toString()).toBe("0.01");
+    },
+  );
 });

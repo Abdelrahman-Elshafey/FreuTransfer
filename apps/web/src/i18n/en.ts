@@ -50,6 +50,7 @@ export const en = {
     none: "No verified provider data yet.",
     staleHeading: (days: number) => `Not re-checked for over ${days} days`,
     unavailableHeading: "Not in this comparison",
+    customers: "The prices are for customers in Switzerland.",
     notIncluded: "Not included: any fee the recipient's bank charges for an incoming payment.",
   },
   unavailable: {
@@ -118,12 +119,14 @@ export const en = {
     loading: "Loading the API description…",
     unavailable: "The API description can't be loaded right now. Please try again later.",
   },
-  /** The API's caveat codes (`CaveatDto`); `amount` arrives formatted, e.g. "CHF 1'250.00". */
+  /** The API's caveat codes (`CaveatDto`); values arrive formatted, e.g. "CHF 1'250.00". */
   caveats: {
     monthly_allowance: (amount: string) =>
       `No markup on the first ${amount} you exchange each month; exchanges earlier this month use it up.`,
+    weekend_markup: (percent: string) =>
+      `Exchanges at the weekend cost ${percent}; the price shown is for weekdays.`,
     amount_limit: (amount: string) => `At most ${amount} per transfer.`,
-  } satisfies Record<CaveatDto["code"], (amount: string) => string>,
+  } satisfies Record<CaveatDto["code"], (value: string) => string>,
   errors: {
     unreachable: "The service can't be reached right now. Please try again later.",
     notJson: (status: number) =>

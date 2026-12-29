@@ -19,6 +19,11 @@ export const de: PagesText = {
           },
           {
             p: [
+              "Die Preise gelten für Kundinnen und Kunden in der Schweiz, in beide Richtungen. In einem anderen Land kann derselbe Anbieter eine andere Preisliste haben.",
+            ],
+          },
+          {
+            p: [
               "Aufgenommen werden nur Anbieter, die genaue Preise veröffentlichen, damit sich jede Zahl auf eine Quelle zurückführen lässt. Bei jedem Preis stehen die Quelle und der Tag, an dem er geprüft wurde.",
             ],
           },
@@ -102,7 +107,7 @@ export const de: PagesText = {
                 "Gebühren, die die Bank der Empfängerin oder des Empfängers für eine eingehende Zahlung verlangen kann.",
               ],
               [
-                "Kurse, die sich im Lauf des Tages ändern, und Aufschläge, die manche Anbieter am Wochenende oder ausserhalb der Handelszeiten verlangen.",
+                "Kurse, die sich im Lauf des Tages ändern, und was ein Anbieter am Wochenende oder ausserhalb der Handelszeiten zusätzlich verlangt: Revolut berechnet 1% auf Wechsel von Freitag 17 Uhr bis Sonntag 18 Uhr New Yorker Zeit (in der Schweiz meist Freitag 23 Uhr bis Sonntag Mitternacht), und die Seite sagt das.",
               ],
               [
                 "Freibeträge, die davon abhängen, was Sie früher gewechselt haben: Bei Revolut wird angenommen, dass der monatliche Freibetrag noch nicht gebraucht ist, und die Seite sagt das.",

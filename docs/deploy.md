@@ -308,7 +308,8 @@ notices when the whole server is down. It runs `deploy/monitor/monitor-cli.ts` a
   bucket can't be listed.
 
 A failed run e-mails you, with each problem in the run's summary. Run it any time: Actions tab →
-**Monitor** → **Run workflow**. It runs from the default branch (`dev`).
+**Monitor** → **Run workflow**. It runs from the default branch (`main`, ADR 0017),
+so a change to it takes effect with the next release.
 
 ### Owner: set it up (once, about 10 minutes)
 1. **A read-only key for the bucket.** Cloudflare dashboard → R2 → **Manage API tokens** →

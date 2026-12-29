@@ -78,10 +78,13 @@ function vsCheapest(row: ComparisonRow, cheapest: ComparisonRow): VsCheapest {
  * a sentence: the page writes it in the reader's language (docs/adr/0005).
  * - `monthly_allowance`: the markup-free part is a monthly allowance; exchanges earlier in the
  *   month use it up, and the price shown assumes none of it was used.
+ * - `weekend_markup`: at the weekend the provider charges `markup` (a fraction) on the exchange;
+ *   the price shown is the weekday one.
  * - `amount_limit`: the provider accepts at most `max` per transfer.
  */
 export type Caveat =
   | { readonly code: "monthly_allowance"; readonly allowance: Money }
+  | { readonly code: "weekend_markup"; readonly markup: Decimal }
   | { readonly code: "amount_limit"; readonly max: Money };
 
 /** The caveats that follow from an offer's own data. */
@@ -89,6 +92,9 @@ function caveatsFor(offer: ProviderOffer): Caveat[] {
   const caveats: Caveat[] = [];
   if (offer.pricing.kind === "markup" && offer.pricing.tier) {
     caveats.push({ code: "monthly_allowance", allowance: offer.pricing.tier.upTo });
+  }
+  if (offer.pricing.kind === "markup" && offer.pricing.weekendMarkup) {
+    caveats.push({ code: "weekend_markup", markup: offer.pricing.weekendMarkup });
   }
   if (offer.fees.maxAmount) caveats.push({ code: "amount_limit", max: offer.fees.maxAmount });
   return caveats;

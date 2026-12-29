@@ -279,5 +279,42 @@
     "sourceUrl": "https://www.westernunion.com/ch/en/web/send-money/start",
     "checkedAt": "2026-12-28T17:26:00Z",
     "note": "Withdrawn by the owner, 2026-12-28 (ADR 0018). The last price is from 2026-11-13; at the re-check on 2026-12-12 the calculator offered only card and Google Pay, not the bank transfer (WU Pay) this price was for."
+  },
+  {
+    "providerId": "revolut",
+    "corridorId": "CHF-EUR",
+    "status": "verified",
+    "sourceKind": "rule_based",
+    "feeMode": "deducted",
+    "fixedFee": "0",
+    "percentFee": "0",
+    "fxMarkup": "0",
+    "markupTier": {
+      "upTo": "1250",
+      "markupAbove": "0.01"
+    },
+    "weekendMarkup": "0.01",
+    "sourceUrl": "https://cdn.revolut.com/terms_and_conditions/pdf/personal_fees_standard_for_swiss_clients_of_revolut_bank_uab_59eb6320_2.1.0_1763725496_en.pdf",
+    "checkedAt": "2026-12-12T09:48:00Z",
+    "note": "Completes the row of 09:47 with the weekend fee; the same check of 2026-12-12, not a new one, so its 30 days don't start again. Wording and hours read by Claude on 2026-12-28 in the PDF the owner supplied (applies from 21 November 2025): “No fees apply, if you make a money currency exchange on weekdays (between 6pm New York time on Sunday and 5pm New York time on Friday) and you are within your plan's exchange limit. If you make an exchange on weekends (between 5pm New York time on Friday and 6pm New York time on Sunday) a 1% fee applies.” Whether it adds to the 1% fair usage fee above the limit is not stated."
+  },
+  {
+    "providerId": "revolut",
+    "corridorId": "EUR-CHF",
+    "status": "verified",
+    "sourceKind": "rule_based",
+    "feeMode": "deducted",
+    "fixedFee": "0",
+    "percentFee": "0",
+    "fxMarkup": "0",
+    "markupTier": {
+      "upTo": "1250",
+      "markupAbove": "0.01",
+      "currency": "CHF"
+    },
+    "weekendMarkup": "0.01",
+    "sourceUrl": "https://cdn.revolut.com/terms_and_conditions/pdf/personal_fees_standard_for_swiss_clients_of_revolut_bank_uab_59eb6320_2.1.0_1763725496_en.pdf",
+    "checkedAt": "2026-12-12T09:48:00Z",
+    "note": "Completes the row of 09:47 with the weekend fee, as for CHF→EUR (same document, same check of 2026-12-12). These are the Swiss terms: a customer in the euro area has another price list."
   }
 ]
