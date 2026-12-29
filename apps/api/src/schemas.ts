@@ -47,18 +47,25 @@ export const midRateSchema = named(
   "An official reference rate (mid-market): the rate, who published it and on which day.",
 );
 
+/** A percentage with 2 decimals, as a string: "0.95" means 0.95%. */
+const percentSchema = z.string().regex(/^-?\d+\.\d{2}$/);
+
 export const caveatSchema = named(
   z.discriminatedUnion("code", [
     z.object({ code: z.literal("monthly_allowance"), allowance: moneySchema }).meta({
       description:
         "No markup on the first `allowance` exchanged per month; earlier exchanges that month use it up (the price assumes none was used).",
     }),
+    z.object({ code: z.literal("weekend_markup"), percent: percentSchema }).meta({
+      description:
+        'The provider charges `percent` on an exchange at the weekend ("1.00" means 1%); the price is the weekday one.',
+    }),
     z.object({ code: z.literal("amount_limit"), max: moneySchema }).meta({
       description: "The provider accepts at most `max` per transfer.",
     }),
   ]),
   "Caveat",
-  "What a row's numbers can't show, as a code with its amounts; clients write the sentence.",
+  "What a row's numbers can't show, as a code with its values; clients write the sentence.",
 );
 
 const UNAVAILABLE_REASONS = [
@@ -85,10 +92,9 @@ export const resultRowSchema = named(
     visibleFee: moneySchema,
     fxMarkup: moneySchema.meta({ description: "The cost hidden in the exchange rate." }),
     totalCost: moneySchema.meta({ description: "visibleFee + fxMarkup, in the source currency." }),
-    totalCostPercent: z
-      .string()
-      .regex(/^-?\d+\.\d{2}$/)
-      .meta({ description: 'Percent, rounded once from the exact value: "0.95" means 0.95%.' }),
+    totalCostPercent: percentSchema.meta({
+      description: 'Percent, rounded once from the exact value: "0.95" means 0.95%.',
+    }),
     approximate: z.boolean().meta({
       description: "True for manual rates: an estimate from a rate read on another day or time.",
     }),

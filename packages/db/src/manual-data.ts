@@ -47,6 +47,8 @@ const midRateSchema = z.object({
 /** draft = researched by Claude; needs_input = a value only the owner can read; verified = checked by the owner. */
 const statusSchema = z.enum(["draft", "needs_input", "verified"]);
 
+const positiveDecimal = decimal.refine((v) => /[1-9]/.test(v), "must be more than 0");
+
 const feeBase = {
   providerId: id,
   corridorId: id,
@@ -63,7 +65,7 @@ const feeBase = {
   fixedFee: decimal,
   percentFee: decimal,
   /** The most the provider accepts, in the source currency (e.g. an online limit). */
-  maxAmount: decimal.refine((v) => /[1-9]/.test(v), "must be more than 0").optional(),
+  maxAmount: positiveDecimal.optional(),
   sourceUrl: link,
   checkedAt: z.iso.datetime(),
   note: z.string().optional(),
@@ -82,6 +84,8 @@ const pricedSchema = z
       markupTier: z
         .object({ upTo: decimal, markupAbove: decimal, currency: currency.optional() })
         .optional(),
+      /** Optional: the markup on an exchange at the weekend. A caveat; the price is the weekday one. */
+      weekendMarkup: positiveDecimal.optional(),
     }),
     z.object({
       ...feeBase,

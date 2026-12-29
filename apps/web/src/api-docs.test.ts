@@ -49,6 +49,7 @@ describe("API page: reading the description", () => {
     expect(caveat?.variants.map((v) => v.fields.map((f) => `${f.name}: ${label(f.type)}`))).toEqual(
       [
         ['code: "monthly_allowance"', "allowance: <Money>"],
+        ['code: "weekend_markup"', "percent: string"],
         ['code: "amount_limit"', "max: <Money>"],
       ],
     );

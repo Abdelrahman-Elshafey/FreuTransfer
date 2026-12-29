@@ -63,6 +63,8 @@ function caveatText(t: Messages, f: Formatter, caveat: CaveatDto): string {
   switch (caveat.code) {
     case "monthly_allowance":
       return t.caveats.monthly_allowance(f.money(caveat.allowance));
+    case "weekend_markup":
+      return t.caveats.weekend_markup(f.percent(caveat.percent));
     case "amount_limit":
       return t.caveats.amount_limit(f.money(caveat.max));
   }
@@ -342,7 +344,9 @@ function Results({ data }: { data: ComparisonDto }) {
       ) : (
         <p className={card}>{t.results.none}</p>
       )}
-      <p className={`${note} mt-4`}>{t.results.notIncluded}</p>
+      <p className={`${note} mt-4`}>
+        {t.results.customers} {t.results.notIncluded}
+      </p>
       {data.stale.length > 0 && (
         <>
           <h2 className={heading}>{t.results.staleHeading(data.recheckDays)}</h2>

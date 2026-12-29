@@ -570,3 +570,9 @@ Legend: ✅ done · 🟡 in progress · ⏭️ next · ⬜ not started
   plan and feasibility. A test checks that it is offered in neither direction.
 - **2026-12-28 (3):** README finished (PR #52: badges, ADRs 0016–0018, author). GitHub's default branch
   is `main` (owner's decision): ADR 0017, `docs/deploy.md` and the comment in `monitor.yml` corrected.
+- **2026-12-29:** **Revolut's weekend fee** on `step-8/revolut-weekend-fee` (the owner asked whether
+  0.00 is right: it is, on weekdays within the monthly limit). Its row now says that weekend exchanges
+  cost 1%, as data (`weekendMarkup`, migration `weekend_markup`, caveat `weekend_markup`), and the
+  page says that the prices are for customers in Switzerland. The price itself is unchanged. For the
+  re-check before 11 Jan: Revolut's in-app rate against the market rate at the same minute, and the
+  fee document that applies since 19 Dec.

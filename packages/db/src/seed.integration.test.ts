@@ -134,10 +134,11 @@ const withLimits = {
   checkedAt: "2026-11-05T18:00:00Z",
   maxAmount: "4700",
   markupTier: { upTo: "1250", markupAbove: "0.01", currency: "EUR" },
+  weekendMarkup: "0.01",
 };
 
 describe("limits are history too (stage 5a)", () => {
-  it("refuses a changed maximum amount or tier currency on a stored row", async () => {
+  it("refuses a changed maximum amount, tier currency or weekend markup on a stored row", async () => {
     expect((await seedWith(withLimits)).feeSchedules).toBe(1);
     await expect(seedWith({ ...withLimits, maxAmount: "5000" })).rejects.toThrow(
       /different maxAmount/,
@@ -145,6 +146,9 @@ describe("limits are history too (stage 5a)", () => {
     await expect(
       seedWith({ ...withLimits, markupTier: { ...withLimits.markupTier, currency: "CHF" } }),
     ).rejects.toThrow(/different fxMarkupTierCurrency/);
+    await expect(seedWith({ ...withLimits, weekendMarkup: "0.02" })).rejects.toThrow(
+      /different fxMarkupWeekend/,
+    );
     // Unchanged: nothing to do.
     expect((await seedWith(withLimits)).feeSchedules).toBe(0);
   });

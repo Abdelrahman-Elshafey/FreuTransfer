@@ -86,13 +86,14 @@ describe("catalogs", () => {
     },
   );
 
-  it.each(LOCALE_CODES)("%s writes every caveat with its amount", (code) => {
+  it.each(LOCALE_CODES)("%s writes every caveat with its value", (code) => {
     const { caveats } = localeInfo(code).messages;
-    for (const text of [
-      caveats.monthly_allowance("CHF 1'250.00"),
-      caveats.amount_limit("CHF 1'250.00"),
-    ]) {
-      expect(text).toContain("CHF 1'250.00");
+    for (const [text, value] of [
+      [caveats.monthly_allowance("CHF 1'250.00"), "CHF 1'250.00"],
+      [caveats.weekend_markup("1.00%"), "1.00%"],
+      [caveats.amount_limit("CHF 1'250.00"), "CHF 1'250.00"],
+    ] as const) {
+      expect(text).toContain(value);
       expect(text).not.toMatch(/undefined|\[object/);
     }
   });

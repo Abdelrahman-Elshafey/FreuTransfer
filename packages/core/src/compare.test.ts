@@ -451,6 +451,14 @@ describe("caveats", () => {
     expect(above.unavailable).toEqual([{ offer: limited, reason: "amount_not_supported" }]);
   });
 
+  it("rule 3: a weekend markup is named with its size, and the price stays the weekday one", () => {
+    const weekday = { kind: "markup", markup: new Decimal("0") } as const;
+    const row = rowFor(offer("revolut", { ...weekday, weekendMarkup: new Decimal("0.01") }));
+    expect(row?.caveats).toEqual([{ code: "weekend_markup", markup: new Decimal("0.01") }]);
+    // 1,000 CHF, no fee, no weekday markup: cost 0.00, not the weekend's 1% (10.00).
+    expect(row?.cost.totalCost.toString()).toBe("0.00 CHF");
+  });
+
   it("an offer without tier or limit has no caveats; stale rows keep theirs", () => {
     expect(rowFor(offer("plain", markup("0.01")))?.caveats).toEqual([]);
     const old = new Date("2026-09-01T00:00:00Z");

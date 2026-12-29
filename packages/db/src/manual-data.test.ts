@@ -198,6 +198,13 @@ describe("manual data files", () => {
       expect(() => parseManualData(withLimits({ maxAmount }))).toThrow(/more than 0/);
     });
 
+    it("accepts a weekend markup, but not of 0", () => {
+      expect(parseManualData(withLimits({ weekendMarkup: "0.01" })).feeSchedules[0]).toMatchObject({
+        weekendMarkup: "0.01",
+      });
+      expect(() => parseManualData(withLimits({ weekendMarkup: "0" }))).toThrow(/more than 0/);
+    });
+
     it("rejects a tier limit in a currency the core engine doesn't support", () => {
       const data = withLimits({
         markupTier: { upTo: "1250", markupAbove: "0.01", currency: "GBP" },
