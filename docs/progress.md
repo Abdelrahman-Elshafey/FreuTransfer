@@ -568,3 +568,5 @@ Legend: ✅ done · 🟡 in progress · ⏭️ next · ⬜ not started
 - **2026-12-28 (2):** **Western Union withdrawn** (owner, ADR 0018) on `step-8/withdraw-western-union`:
   a withdrawal entry, the methodology page in four languages, README and its desktop screenshot,
   plan and feasibility. A test checks that it is offered in neither direction.
+- **2026-12-28 (3):** README finished (PR #52: badges, ADRs 0016–0018, author). GitHub's default branch
+  is `main` (owner's decision): ADR 0017, `docs/deploy.md` and the comment in `monitor.yml` corrected.
